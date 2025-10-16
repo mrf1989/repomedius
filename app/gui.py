@@ -24,12 +24,13 @@ class BuscadorGUI:
         # Menú
         menubar = tk.Menu(root)
         root.config(menu=menubar)
+        menu_edition = tk.Menu(menubar, tearoff=0)
         menu_config = tk.Menu(menubar, tearoff=0)
+        menubar.add_cascade(label="Edición", menu=menu_edition)
         menubar.add_cascade(label="Configuración", menu=menu_config)
         menu_config.add_command(label="Cambiar directorio base", command=self.cambiar_base_dir)
         menu_config.add_command(label="Recargar categorías desde Excel", command=self.recargar_categorias_desde_excel)
-        menu_config.add_separator()
-        menu_config.add_command(label="Abrir Excel", command=self.abrir_excel)
+        menu_edition.add_command(label="Abrir repositorio de recursos", command=self.abrir_excel)
 
         # Frame superior
         frame_input = tk.Frame(root)
@@ -114,7 +115,7 @@ class BuscadorGUI:
         wb = load_workbook(self.archivo_excel, read_only=True)
         ws = wb.active
         for fila in ws.iter_rows(min_row=2):
-            val = fila[0].value
+            val = fila[4].value
             if val:
                 for p in re.split(r"[,;]+", str(val)):
                     p = p.strip()
